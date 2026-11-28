@@ -1,78 +1,1633 @@
-<!DOCTYPE HTML>
-<html>
-    <head>
-        <meta charset="utf-8">
-        <style rel="stylesheet" type="text/css">
-            @import url("estilo.css");
-        </style>
-        <title>Vinicius Barreto</title>
-    </head>
-    <body>
-        <div id="corpo_id">
-            <div id = "cabecalho_id">
-                <p>Vinicius Barreto Costa</p>
-            </div>
-            <div id = "infopes_id">
-                <dl>
-                    <dd>
-                        Brasileiro, solteiro, 24 anos
-                    </dd>
-                    <dd>
-                        Rua Adonilio Carvalho da Cunha Lt. 08 Qd. 39
-                    </dd>
-                    <dd>
-                        Residencial Sonho Dourado-Goiânia-GO
-                    </dd>
-                    <dd>
-                        Telefone: 62 3567-8026 – 62 9 8259-5717
-                    </dd>
-                    <dd>
-                        E-mail: viniiciusbk@gmail.com
-                    </dd>
-                </dl>
-            </div>
-            <div id = "infoacad_id">
-                <p>Formação</p>
-                <ul>
-                    <li>Ensino Superior (Universidade Federal de Goiás –Sistemas de Informação) – incompleto 7º período.</li>
-                    <li>Aprenda SQL do Zero - Udemy</li>
-                </ul> 
-            </div>
-            <div id = "infoprof_id">
-                <p>Experiência Profissional</p>
-                <ul>    
-                   <li> 
-                        01 de Dezembro 2014 – 17 de Março de 2016 – Syndata
-                       Sistemas</p>
-                        Cargo: Auxiliar Técnico</p>
-                        Principais Atividades: Suporte e Implantação sistema de
-                        Automação Comercial Syndata Sistemas, treinamentos remotos e
-                        presencias aos clientes, auxílio em emissão de Nota Fiscal
-                        Eletrônica, Geração de arquivos fiscais CAT-52, Sintegra e Nota
-                        Fiscal Goiana, suporte a TEF (Transferência Eletrônica de
-                        Fundos), configuração de sistema em rede (Servidor e estações).</p>
-                    </li>
-                    <li>
-                        08 de Agosto 2016 – 08 de Fevereiro de 2017 – JS
-                        Distribuidora</p>
-                        Cargo: Estagiário</p>
-                        Principais Atividades: Suporte aos colaboradores (Instalação e
-                        manutenção de maquinas, configurações de máquinas em
-                        domínio com Active Directory, configurações básicas de rede e
-                        impressoras).</p>
-                    </li>
-                    <li>
-                        12 Maio 2017 – 19 Dezembro 2017 – Nec Sistemas</p>
-                        Cargo: Suporte Técnico</p>
-                        Principais Atividades: Suporte aos usuários do sistema de
-                        automação comercial SCOM, auxílio na emissão de NF-e e
-                        NFC-e, configuração e parametrização do sistema, geração e
-                        correção de erros SPED Fiscal, configuração de gerenciador de
-                        cartão de crédito e débito e pequenos treinamentos via acesso
-                        remoto e telefone. </p>
-                    </li>                  
-                </ul>
-            </div>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CF-GAMES | Sistema de Classificação & Gestão</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Teko:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap');
+    .font-teko { font-family: 'Teko', sans-serif; }
+    body { font-family: 'Inter', sans-serif; background-color: #090d16; color: #f8fafc; }
+    .bg-grid {
+      background-image: radial-gradient(rgba(250, 204, 21, 0.08) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #0f172a; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #475569; }
+  </style>
+</head>
+<body class="bg-grid min-h-screen flex flex-col">
+
+  <!-- HEADER -->
+  <header class="bg-slate-900/95 border-b border-amber-500/20 backdrop-blur sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="bg-amber-400 text-slate-950 font-teko text-3xl px-3 py-0.5 rounded font-bold tracking-wider leading-none">
+          CF
         </div>
-    </body>
+        <div>
+          <h1 class="font-teko text-2xl tracking-wider text-white uppercase leading-none">CF-GAMES Leaderboard</h1>
+          <p class="text-xs text-slate-400">Gestão de Categorias, Múltiplas Janelas & Rankings</p>
+        </div>
+      </div>
+
+      <!-- NAVEGAÇÃO -->
+      <nav class="flex flex-wrap items-center gap-1 bg-slate-950 p-1 rounded-xl border border-slate-800">
+        <button onclick="switchTab('rankings')" id="nav-rankings" class="nav-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center gap-2 bg-amber-400 text-slate-950">
+          <i class="fa-solid fa-trophy"></i> Rankings
+        </button>
+        <button onclick="switchTab('provas')" id="nav-provas" class="nav-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-400 hover:text-white transition flex items-center gap-2">
+          <i class="fa-solid fa-dumbbell"></i> Provas
+        </button>
+        <button onclick="requestAdminTab('lancamento')" id="nav-lancamento" class="nav-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-400 hover:text-white transition flex items-center gap-2">
+          <i class="fa-solid fa-clipboard-check"></i> Lançar Resultados
+          <i id="lock-lancamento" class="fa-solid fa-lock text-[11px] text-amber-400/80"></i>
+        </button>
+        <button onclick="requestAdminTab('cadastros')" id="nav-cadastros" class="nav-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-400 hover:text-white transition flex items-center gap-2">
+          <i class="fa-solid fa-sliders"></i> Cadastros & Backup
+          <i id="lock-cadastros" class="fa-solid fa-lock text-[11px] text-amber-400/80"></i>
+        </button>
+      </nav>
+
+      <!-- CONTROLE DE ACESSO ORGANIZADOR -->
+      <div class="flex items-center gap-2">
+        <span id="admin-status-badge" class="hidden items-center gap-1.5 text-xs font-semibold bg-amber-400/15 text-amber-300 border border-amber-400/30 px-3 py-1.5 rounded-full">
+          <i class="fa-solid fa-shield-halved"></i> <span id="admin-user-label">Organizador</span>
+        </span>
+        <button id="auth-action-btn" onclick="handleAuthButton()" class="bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold px-3.5 py-2 rounded-lg border border-slate-700 transition flex items-center gap-2">
+          <i class="fa-solid fa-right-to-bracket"></i> Entrar
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <main class="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 space-y-6">
+
+    <!-- ABA 1: RANKINGS (PÚBLICO) -->
+    <section id="tab-rankings" class="space-y-6">
+      <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-xl font-bold text-white flex items-center gap-2">
+            <i class="fa-solid fa-medal text-amber-400"></i> Classificação Oficial
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-400">Visualize o Ranking Geral ou filtre por uma prova específica. Clique na linha para ver o detalhamento por janela.</p>
+        </div>
+
+        <div class="flex flex-wrap gap-3">
+          <div>
+            <label class="block text-[11px] uppercase tracking-wider text-slate-400 font-semibold mb-1">Categoria</label>
+            <select id="ranking-cat-select" onchange="onRankingCategoryChange()" class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:border-amber-400 outline-none min-w-[210px]"></select>
+          </div>
+          <div>
+            <label class="block text-[11px] uppercase tracking-wider text-slate-400 font-semibold mb-1">Visualização</label>
+            <select id="ranking-prova-select" onchange="renderRankings()" class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:border-amber-400 outline-none min-w-[210px]"></select>
+          </div>
+        </div>
+      </div>
+
+      <!-- PÓDIO TOP 3 -->
+      <div id="podium-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+
+      <!-- TABELA DE CLASSIFICAÇÃO -->
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm">
+            <thead class="bg-slate-950 text-slate-400 uppercase text-xs font-semibold tracking-wider border-b border-slate-800">
+              <tr>
+                <th class="p-4 text-center w-16">Pos</th>
+                <th class="p-4">Equipe / Integrantes</th>
+                <th class="p-4 text-center">Modalidade</th>
+                <th class="p-4 text-center">Provas Pontuadas</th>
+                <th class="p-4 text-right">Pontuação</th>
+              </tr>
+            </thead>
+            <tbody id="ranking-table-body" class="divide-y divide-slate-800/60"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA 2: PROVAS (PÚBLICO) -->
+    <section id="tab-provas" class="hidden space-y-6">
+      <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-xl font-bold text-white flex items-center gap-2">
+            <i class="fa-solid fa-dumbbell text-amber-400"></i> Provas e Janelas de Pontuação
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-400">Métricas, critérios de ordenação e estrutura de pontuação de cada prova.</p>
+        </div>
+        <div>
+          <label class="block text-[11px] uppercase tracking-wider text-slate-400 font-semibold mb-1">Filtrar Categoria</label>
+          <select id="info-cat-select" onchange="renderProvasInfo()" class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:border-amber-400 outline-none min-w-[210px]"></select>
+        </div>
+      </div>
+
+      <div id="provas-info-cards" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- ABA 3: LANÇAR RESULTADOS (ORGANIZADOR) -->
+    <section id="tab-lancamento" class="hidden space-y-6">
+      <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h2 class="text-xl font-bold text-white flex items-center gap-2">
+              <i class="fa-solid fa-table-cells text-amber-400"></i> Lançamento de Resultados por Janela
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-400">Preencha a marca de cada janela na linha da equipe. As posições e pontos são calculados automaticamente (com opção de ajuste manual).</p>
+          </div>
+          <span class="text-xs text-slate-400 bg-slate-950 border border-slate-800 px-3 py-1.5 rounded-lg">
+            Padrão: 1º = 100 pts, 2º = 95 pts, 3º = 90 pts...
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs uppercase tracking-wider text-slate-400 font-semibold mb-1">1. Categoria</label>
+            <select id="score-cat-select" onchange="onScoreCategoryChange()" class="w-full bg-slate-950 border border-slate-700 rounded-lg p-2.5 text-sm text-white focus:border-amber-400 outline-none"></select>
+          </div>
+          <div>
+            <label class="block text-xs uppercase tracking-wider text-slate-400 font-semibold mb-1">2. Prova (WOD)</label>
+            <select id="score-prova-select" onchange="renderScoreMatrix()" class="w-full bg-slate-950 border border-slate-700 rounded-lg p-2.5 text-sm text-white focus:border-amber-400 outline-none"></select>
+          </div>
+        </div>
+      </div>
+
+      <form id="scores-form" onsubmit="saveScoresMatrix(event)" class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-6 space-y-4 shadow-xl">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm border-collapse min-w-[780px]">
+            <thead id="scores-matrix-head" class="bg-slate-950 text-slate-300 uppercase text-[11px] font-bold tracking-wider border-b border-slate-800"></thead>
+            <tbody id="scores-matrix-body" class="divide-y divide-slate-800/70"></tbody>
+          </table>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2">
+          <span class="text-xs text-slate-400">
+            Formatos aceitos: Tempo em <code class="text-amber-300">MM:SS</code> ou <code class="text-amber-300">HH:MM:SS</code>; Peso em <code class="text-amber-300">KG/LB</code> (ex: <code class="text-amber-300">85</code> ou <code class="text-amber-300">85.5</code>); Reps/Metros/Cal em números.
+          </span>
+          <button type="submit" class="w-full sm:w-auto bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold px-6 py-3 rounded-xl transition flex items-center justify-center gap-2 shadow-lg">
+            <i class="fa-solid fa-floppy-disk"></i> Salvar Resultados da Prova
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ABA 4: CADASTROS & BACKUP (ORGANIZADOR) -->
+    <section id="tab-cadastros" class="hidden space-y-8">
+
+      <!-- IMPORTAR / EXPORTAR JSON -->
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <h3 class="text-lg font-bold text-white flex items-center gap-2">
+              <i class="fa-solid fa-file-code text-amber-400"></i> Importar / Exportar JSON & Base Inicial
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-400">
+              Importe seu arquivo JSON para gravar categorias, equipes, atletas, provas e resultados no navegador, ou exporte um backup completo.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2.5">
+            <input type="file" id="json-import-input" accept=".json,application/json" class="hidden" onchange="importJsonFile(event)">
+            <button type="button" onclick="document.getElementById('json-import-input').click()" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm transition flex items-center gap-2">
+              <i class="fa-solid fa-file-import"></i> Importar JSON
+            </button>
+            <button type="button" onclick="exportJsonFile()" class="bg-slate-800 hover:bg-slate-700 text-white font-semibold px-4 py-2.5 rounded-xl text-xs sm:text-sm border border-slate-700 transition flex items-center gap-2">
+              <i class="fa-solid fa-file-export"></i> Exportar JSON
+            </button>
+            <button type="button" onclick="loadSpreadsheetTeamsTemplate()" class="bg-slate-800 hover:bg-slate-700 text-amber-300 font-semibold px-4 py-2.5 rounded-xl text-xs sm:text-sm border border-slate-700 transition flex items-center gap-2">
+              <i class="fa-solid fa-table"></i> Carregar 39 Duplas (Planilha)
+            </button>
+            <button type="button" onclick="clearAllData()" class="bg-rose-950/60 hover:bg-rose-900/70 text-rose-300 font-semibold px-4 py-2.5 rounded-xl text-xs sm:text-sm border border-rose-800/60 transition flex items-center gap-2">
+              <i class="fa-solid fa-trash-can"></i> Limpar Base
+            </button>
+          </div>
+        </div>
+        <div id="import-feedback" class="hidden text-xs rounded-xl p-3 border"></div>
+      </div>
+
+      <!-- 1. CATEGORIAS -->
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 sm:p-6 space-y-4">
+        <h3 class="text-lg font-bold text-white flex items-center gap-2">
+          <i class="fa-solid fa-layer-group text-amber-400"></i> 1. Categorias
+        </h3>
+        <form onsubmit="createCategory(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <input type="text" id="new-cat-name" required placeholder="Nome da Categoria (ex: RX Misto)" class="bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:border-amber-400 outline-none">
+          <select id="new-cat-modality" class="bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:border-amber-400 outline-none">
+            <option value="Individual">Individual (1 atleta)</option>
+            <option value="Dupla" selected>Dupla (2 atletas)</option>
+            <option value="Trio">Trio (3 atletas)</option>
+            <option value="Quarteto">Quarteto (4 atletas)</option>
+          </select>
+          <button type="submit" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold rounded-xl px-4 py-2.5 text-sm transition flex items-center justify-center gap-2">
+            <i class="fa-solid fa-plus"></i> Adicionar Categoria
+          </button>
+        </form>
+        <div id="categories-list" class="flex flex-wrap gap-2 pt-1"></div>
+      </div>
+
+      <!-- 2. EQUIPES & ATLETAS -->
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 sm:p-6 space-y-5">
+        <h3 class="text-lg font-bold text-white flex items-center gap-2">
+          <i class="fa-solid fa-users text-amber-400"></i> 2. Equipes e Atletas
+        </h3>
+
+        <form onsubmit="createTeam(event)" class="bg-slate-950/70 border border-slate-800 rounded-xl p-4 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs text-slate-400 font-semibold mb-1">Categoria</label>
+              <select id="new-team-cat" onchange="renderCreateTeamAthleteInputs()" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:border-amber-400 outline-none"></select>
+            </div>
+            <div>
+              <label class="block text-xs text-slate-400 font-semibold mb-1">Nome da Equipe / Atleta</label>
+              <input type="text" id="new-team-name" required placeholder="Ex: Chora não mana" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:border-amber-400 outline-none">
+            </div>
+          </div>
+
+          <div id="new-team-athletes-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+
+          <button type="submit" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold rounded-xl px-5 py-2.5 text-sm transition flex items-center gap-2">
+            <i class="fa-solid fa-user-plus"></i> Cadastrar Equipe
+          </button>
+        </form>
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Equipes Cadastradas</span>
+          <select id="filter-teams-cat" onchange="renderTeamsManagementList()" class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-white focus:border-amber-400 outline-none"></select>
+        </div>
+
+        <div id="teams-management-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      </div>
+
+      <!-- 3. PROVAS & MÚLTIPLAS JANELAS -->
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 sm:p-6 space-y-5">
+        <h3 class="text-lg font-bold text-white flex items-center gap-2">
+          <i class="fa-solid fa-stopwatch text-amber-400"></i> 3. Provas e Janelas de Pontuação
+        </h3>
+
+        <form onsubmit="createProva(event)" class="bg-slate-950/70 border border-slate-800 rounded-xl p-4 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="lg:col-span-2">
+              <label class="block text-xs text-slate-400 font-semibold mb-1">Nome da Prova</label>
+              <input type="text" id="new-prova-name" required placeholder="Ex: Prova 1 - Chipper" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:border-amber-400 outline-none">
+            </div>
+            <div>
+              <label class="block text-xs text-slate-400 font-semibold mb-1">Categoria</label>
+              <select id="new-prova-cat" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:border-amber-400 outline-none"></select>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-xs text-slate-400 font-semibold mb-1">Pts 1º Lugar</label>
+                <input type="number" id="new-prova-maxpts" value="100" min="1" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white focus:border-amber-400 outline-none">
+              </div>
+              <div>
+                <label class="block text-xs text-slate-400 font-semibold mb-1">Passo (Dec.)</label>
+                <input type="number" id="new-prova-step" value="5" min="1" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white focus:border-amber-400 outline-none">
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <label class="text-xs font-semibold uppercase tracking-wider text-amber-300">Janelas da Prova</label>
+              <button type="button" onclick="addWindowRow('create-windows-list')" class="text-xs bg-slate-800 hover:bg-slate-700 text-white px-3 py-1.5 rounded-lg border border-slate-700 transition flex items-center gap-1.5">
+                <i class="fa-solid fa-plus"></i> Adicionar Janela
+              </button>
+            </div>
+            <div id="create-windows-list" class="space-y-2"></div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <button type="submit" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold rounded-xl px-5 py-2.5 text-sm transition flex items-center gap-2">
+              <i class="fa-solid fa-check"></i> Salvar Prova na Categoria
+            </button>
+            <button type="button" onclick="createAndReplicateProva()" class="bg-slate-800 hover:bg-slate-700 text-amber-300 font-semibold rounded-xl px-5 py-2.5 text-sm border border-slate-700 transition flex items-center gap-2">
+              <i class="fa-solid fa-copy"></i> Criar e Replicar para Todas as Categorias
+            </button>
+          </div>
+        </form>
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Provas Cadastradas</span>
+          <select id="filter-provas-cat" onchange="renderProvasManagementList()" class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-white focus:border-amber-400 outline-none"></select>
+        </div>
+
+        <div id="provas-management-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- MODAL DE AUTENTICAÇÃO & TROCA DE SENHA NO 1º ACESSO -->
+  <div id="auth-modal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 max-w-md w-full space-y-5 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <h3 id="auth-modal-title" class="text-lg font-bold text-white flex items-center gap-2">
+          <i class="fa-solid fa-lock text-amber-400"></i> Acesso do Organizador
+        </h3>
+        <button onclick="closeAuthModal()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+
+      <!-- FORM LOGIN -->
+      <form id="login-form" onsubmit="submitLogin(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">Nome de Usuário</label>
+          <input type="text" id="login-username" required autocomplete="username" placeholder="Digite seu usuário" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:border-amber-400 outline-none">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">Senha</label>
+          <input type="password" id="login-password" required autocomplete="current-password" placeholder="Digite sua senha" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:border-amber-400 outline-none">
+        </div>
+        <p id="login-error-msg" class="hidden text-xs text-rose-400 font-medium"></p>
+        <button type="submit" class="w-full bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold py-2.5 rounded-xl text-sm transition">
+          Entrar
+        </button>
+      </form>
+
+      <!-- FORM TROCA OBRIGATÓRIA DE SENHA NO PRIMEIRO ACESSO -->
+      <form id="force-change-password-form" onsubmit="submitFirstAccessPasswordChange(event)" class="hidden space-y-4">
+        <div class="bg-amber-400/10 border border-amber-400/30 rounded-xl p-3 text-xs text-amber-200">
+          Primeiro acesso identificado. Por segurança, defina uma nova senha antes de continuar.
+        </div>
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">Nova Senha</label>
+          <input type="password" id="first-new-password" required minlength="6" placeholder="Mínimo de 6 caracteres" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:border-amber-400 outline-none">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">Confirmar Nova Senha</label>
+          <input type="password" id="first-confirm-password" required minlength="6" placeholder="Repita a nova senha" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:border-amber-400 outline-none">
+        </div>
+        <p id="first-pwd-error-msg" class="hidden text-xs text-rose-400 font-medium"></p>
+        <button type="submit" class="w-full bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold py-2.5 rounded-xl text-sm transition">
+          Salvar Nova Senha e Acessar
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL EDIÇÃO DE EQUIPE / ATLETAS -->
+  <div id="edit-team-modal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 max-w-lg w-full space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <h3 class="text-lg font-bold text-white flex items-center gap-2">
+          <i class="fa-solid fa-pen-to-square text-amber-400"></i> Editar Equipe e Atletas
+        </h3>
+        <button onclick="closeEditTeamModal()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+
+      <form id="edit-team-form" onsubmit="saveEditedTeam(event)" class="space-y-4">
+        <input type="hidden" id="edit-team-id">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs text-slate-400 font-semibold mb-1">Categoria</label>
+            <select id="edit-team-cat" onchange="renderEditTeamAthleteInputs()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:border-amber-400 outline-none"></select>
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 font-semibold mb-1">Nome da Equipe</label>
+            <input type="text" id="edit-team-name" required class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:border-amber-400 outline-none">
+          </div>
+        </div>
+
+        <div id="edit-team-athletes-container" class="space-y-2"></div>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeEditTeamModal()" class="bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold px-4 py-2 rounded-xl text-sm">Cancelar</button>
+          <button type="submit" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold px-5 py-2 rounded-xl text-sm">Salvar Alterações</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL EDIÇÃO DE PROVA / JANELAS -->
+  <div id="edit-prova-modal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 max-w-2xl w-full max-h-[90vh] overflow-y-auto space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <h3 class="text-lg font-bold text-white flex items-center gap-2">
+          <i class="fa-solid fa-pen-to-square text-amber-400"></i> Editar Prova e Janelas
+        </h3>
+        <button onclick="closeEditProvaModal()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+
+      <form id="edit-prova-form" onsubmit="saveEditedProva(event)" class="space-y-4">
+        <input type="hidden" id="edit-prova-id">
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+          <div class="sm:col-span-2">
+            <label class="block text-xs text-slate-400 font-semibold mb-1">Nome da Prova</label>
+            <input type="text" id="edit-prova-name" required class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:border-amber-400 outline-none">
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 font-semibold mb-1">Pts 1º Lugar</label>
+            <input type="number" id="edit-prova-maxpts" required min="1" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:border-amber-400 outline-none">
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 font-semibold mb-1">Passo (Dec.)</label>
+            <input type="number" id="edit-prova-step" required min="1" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:border-amber-400 outline-none">
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <label class="text-xs font-semibold uppercase tracking-wider text-amber-300">Janelas da Prova</label>
+            <button type="button" onclick="addWindowRow('edit-windows-list')" class="text-xs bg-slate-800 hover:bg-slate-700 text-white px-3 py-1.5 rounded-lg border border-slate-700 transition flex items-center gap-1">
+              <i class="fa-solid fa-plus"></i> Adicionar Janela
+            </button>
+          </div>
+          <div id="edit-windows-list" class="space-y-2"></div>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeEditProvaModal()" class="bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold px-4 py-2 rounded-xl text-sm">Cancelar</button>
+          <button type="submit" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold px-5 py-2 rounded-xl text-sm">Salvar Prova</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEYS = {
+      DATA: 'CF_GAMES_SYSTEM_DATA_V1',
+      SESSION: 'CF_GAMES_SYSTEM_SESSION_V1',
+      CREDS: 'CF_GAMES_SYSTEM_CREDS_V1'
+    };
+
+    const METRICS_CONFIG = {
+      TIME:   { label: 'Tempo (MM:SS)', defaultOrder: 'MENOR_MELHOR', placeholder: '01:35' },
+      PESO:   { label: 'Peso (KG/LB)', defaultOrder: 'MAIOR_MELHOR', placeholder: '85' },
+      REPS:   { label: 'Repetições (REPS)', defaultOrder: 'MAIOR_MELHOR', placeholder: '120' },
+      METERS: { label: 'Metros (METERS)', defaultOrder: 'MAIOR_MELHOR', placeholder: '1500' },
+      CAL:    { label: 'Calorias (CAL)', defaultOrder: 'MAIOR_MELHOR', placeholder: '65' }
+    };
+
+    const SPREADSHEET_SEED = {
+      categorias: [
+        { id: 'cat_dupla_feminina_iniciante', nome: 'Dupla Feminina Iniciante', modalidade: 'Dupla' },
+        { id: 'cat_dupla_feminina_scale', nome: 'Dupla Feminina Scale', modalidade: 'Dupla' },
+        { id: 'cat_dupla_masculina_iniciante', nome: 'Dupla Masculina Iniciante', modalidade: 'Dupla' },
+        { id: 'cat_dupla_mista_avancado', nome: 'Dupla Mista Avançado', modalidade: 'Dupla' },
+        { id: 'cat_dupla_mista_scale', nome: 'Dupla Mista Scale', modalidade: 'Dupla' }
+      ],
+      teams: [
+        { id: 'team_1001', categoriaId: 'cat_dupla_feminina_iniciante', nome: 'Sem nome ainda', atletas: ['Heudeanne Prates', 'Sara Cristina Fonseca da Silva'] },
+        { id: 'team_1002', categoriaId: 'cat_dupla_feminina_iniciante', nome: "Juju's", atletas: ['Anna julia Soares De Moraes', 'Julia Vieira Mota'] },
+        { id: 'team_1003', categoriaId: 'cat_dupla_feminina_iniciante', nome: 'Zero técnica, 100% raça', atletas: ['Jakhelline Martins Borges Ferreira', 'Flávia Silva dos Santos'] },
+        { id: 'team_1004', categoriaId: 'cat_dupla_feminina_iniciante', nome: 'As favoritas da Gatinha bad', atletas: ['Jade de Oliveira Melo', 'Gabriela Ribeiro de Souza'] },
+        { id: 'team_1005', categoriaId: 'cat_dupla_feminina_iniciante', nome: 'Iniciantes da shoppe', atletas: ['Monna Pathielly Moraes de Souza', 'Janaína Silva Martins'] },
+        { id: 'team_1006', categoriaId: 'cat_dupla_feminina_iniciante', nome: 'Chora não mana', atletas: ['Luiza Cassiano de Oliveira', 'Amanda Cassiano de Oliveira'] },
+        { id: 'team_1007', categoriaId: 'cat_dupla_feminina_iniciante', nome: 'As improváveis', atletas: ['Natália Carlos Amui', 'Ludmilla Carvalho de Barros'] },
+        { id: 'team_1008', categoriaId: 'cat_dupla_feminina_iniciante', nome: 'Força dupla', atletas: ['Amizielle Santos', 'Ana Clea Lima Souza Mendes'] },
+        { id: 'team_1009', categoriaId: 'cat_dupla_feminina_iniciante', nome: 'Pra sempre iniciantes', atletas: ['Killiary Naves de Oliveira', 'Wanessa Aparecida Sousa de Oliveira'] },
+        { id: 'team_1010', categoriaId: 'cat_dupla_feminina_scale', nome: 'Respira e Vai', atletas: ['jessyca de freitas dias', 'Andressa Karine Silveira'] },
+        { id: 'team_1011', categoriaId: 'cat_dupla_feminina_scale', nome: 'Unhas feitas, mãos rasgadas', atletas: ['Juliana Francisco', 'Larissa Montelo'] },
+        { id: 'team_1012', categoriaId: 'cat_dupla_feminina_scale', nome: 'A decidir', atletas: ['Hyanna Capel Lopes', 'Lorena de Lima Teixeira Lacerda Gontijo'] },
+        { id: 'team_1013', categoriaId: 'cat_dupla_feminina_scale', nome: 'A DEFINIR', atletas: ['KAROLLINE COELHO VANNI', 'VIVIAN MACHADO COSTA RIBEIRO'] },
+        { id: 'team_1014', categoriaId: 'cat_dupla_feminina_scale', nome: 'Divina', atletas: ['Divina Venâncio Souza Costa', 'Luciana Ramos de Meneses'] },
+        { id: 'team_1015', categoriaId: 'cat_dupla_feminina_scale', nome: 'NO REP SEMPRE', atletas: ['Gessiane Clemente dos Santos', 'Danielly Oliveira Fernandes de Medeiros'] },
+        { id: 'team_1016', categoriaId: 'cat_dupla_masculina_iniciante', nome: 'Peru do Negão', atletas: ['Whaster lee ramos otanasio', 'Flávio almeida gomides'] },
+        { id: 'team_1017', categoriaId: 'cat_dupla_masculina_iniciante', nome: 'Quase atletas', atletas: ['Rodrigo Saores siqueira', 'Guilherme Landerson Araújo Rodrigues'] },
+        { id: 'team_1018', categoriaId: 'cat_dupla_masculina_iniciante', nome: 'Gustavo e Gabriel', atletas: ['Gustavo Miranda', 'Gabriel Augusto'] },
+        { id: 'team_1019', categoriaId: 'cat_dupla_masculina_iniciante', nome: '50+', atletas: ['Edson Brito Neto', 'Cleverson Almeida Costa'] },
+        { id: 'team_1020', categoriaId: 'cat_dupla_masculina_iniciante', nome: 'de maior e de menor', atletas: ['Marcos Vinicius Martins dourado', 'Guilherme Soares Pereira'] },
+        { id: 'team_1021', categoriaId: 'cat_dupla_masculina_iniciante', nome: 'Os 40+ou-', atletas: ['Thiago Siqueira Moraes', 'Renan Aparecido Luciano'] },
+        { id: 'team_1022', categoriaId: 'cat_dupla_masculina_iniciante', nome: 'Só vai! Que dá certo!', atletas: ['Valporê RUVER Freitas Alcântara', 'Leonidio Alves de Moraes Junior'] },
+        { id: 'team_1023', categoriaId: 'cat_dupla_mista_avancado', nome: 'Junior e Carol', atletas: ['Wilson de Sousa Garcia Junior', 'Ana Carollyna soares'] },
+        { id: 'team_1024', categoriaId: 'cat_dupla_mista_avancado', nome: 'Soco & Barra', atletas: ['Haroldo Cordeiro da Silva Gomes', 'Letícia Pola'] },
+        { id: 'team_1025', categoriaId: 'cat_dupla_mista_avancado', nome: 'Café com leite', atletas: ['Paulo henrique Dias chaves', 'Raisa turcato de oliveira'] },
+        { id: 'team_1026', categoriaId: 'cat_dupla_mista_avancado', nome: 'Categoria errada', atletas: ['Kellen S. Peres Lacerda', 'Jales Antônio Novais Mendes'] },
+        { id: 'team_1027', categoriaId: 'cat_dupla_mista_avancado', nome: 'Marido e mulher', atletas: ['Henrique Pereira', 'Silvana baronesa'] },
+        { id: 'team_1028', categoriaId: 'cat_dupla_mista_avancado', nome: 'O Rx master e a scale pro Max', atletas: ['Ianka kleiser marçal Nunes', 'Ruric Lima'] },
+        { id: 'team_1029', categoriaId: 'cat_dupla_mista_avancado', nome: 'Força Mista', atletas: ['Sara Raquel Rodrigues Lopes', 'Valdemar João Nogueira do lago neto'] },
+        { id: 'team_1030', categoriaId: 'cat_dupla_mista_avancado', nome: 'Lanterna dos afogados', atletas: ['Juliano de castro alves pacheco', 'Welida Maiara Silva de Lima Oliveira'] },
+        { id: 'team_1031', categoriaId: 'cat_dupla_mista_avancado', nome: 'OS BOSS DA BRAVEST', atletas: ['Marya Valente', 'Victor Mizuta'] },
+        { id: 'team_1032', categoriaId: 'cat_dupla_mista_scale', nome: 'Sem Pressão', atletas: ['Karina Lopes Nazário', 'Waldemar Alves de Jesus Filho'] },
+        { id: 'team_1033', categoriaId: 'cat_dupla_mista_scale', nome: 'Os Titulares', atletas: ['Vinicius Barreto Costa', 'Nathalia Santos Araújo'] },
+        { id: 'team_1034', categoriaId: 'cat_dupla_mista_scale', nome: 'Dieta e Anestesia', atletas: ['Eduardo Lelis', 'Giovanna Lelis'] },
+        { id: 'team_1035', categoriaId: 'cat_dupla_mista_scale', nome: 'Team Chickens', atletas: ['Gervasio Neto', 'Jheilane Souza Borges'] },
+        { id: 'team_1036', categoriaId: 'cat_dupla_mista_scale', nome: 'Guilherme Malheiros e Rebeca Andrade', atletas: ['Brunna Geovanna Araújo Praxedes', 'Nauber Benício Salgado'] },
+        { id: 'team_1037', categoriaId: 'cat_dupla_mista_scale', nome: 'Iza mandou, tive que vir', atletas: ['Hugo Leonardo Maia Aguiar', 'Izadora Oliveira e Souza Aguiar'] },
+        { id: 'team_1038', categoriaId: 'cat_dupla_mista_scale', nome: 'Aspirantes a RX', atletas: ['Guilherme Macêdo Coimbra', 'Margareth Anita de Souza Caetano'] },
+        { id: 'team_1039', categoriaId: 'cat_dupla_mista_scale', nome: 'Denise e Adriel', atletas: ['Adriel Antônio Donizete', 'Denise Helena Amaral de Lima'] }
+      ],
+      provas: [],
+      scores: {}
+    };
+
+    let state = loadInitialState();
+    let creds = loadInitialCreds();
+    let session = loadInitialSession();
+    let pendingAdminTargetTab = null;
+
+    function loadInitialState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.DATA);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            categorias: Array.isArray(parsed.categorias) ? parsed.categorias : [],
+            teams: Array.isArray(parsed.teams) ? parsed.teams : [],
+            provas: Array.isArray(parsed.provas) ? parsed.provas : [],
+            scores: parsed.scores && typeof parsed.scores === 'object' ? parsed.scores : {}
+          };
+        }
+      } catch (e) {}
+      return { categorias: [], teams: [], provas: [], scores: {} };
+    }
+
+    function loadInitialCreds() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.CREDS);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return { username: 'admin', password: 'changeme123', mustChangePassword: true };
+    }
+
+    function loadInitialSession() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.SESSION);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return { loggedIn: false, username: '' };
+    }
+
+    function persistState() {
+      localStorage.setItem(STORAGE_KEYS.DATA, JSON.stringify(state));
+      renderAll();
+    }
+
+    function isAuthenticated() {
+      return Boolean(session && session.loggedIn);
+    }
+
+    // --- AUTENTICAÇÃO ---
+    function handleAuthButton() {
+      if (isAuthenticated()) {
+        session = { loggedIn: false, username: '' };
+        localStorage.removeItem(STORAGE_KEYS.SESSION);
+        const currentTab = getActiveTabName();
+        if (currentTab === 'lancamento' || currentTab === 'cadastros') {
+          switchTab('rankings');
+        }
+        updateAuthUI();
+      } else {
+        openAuthModal(null);
+      }
+    }
+
+    function openAuthModal(targetTab) {
+      pendingAdminTargetTab = targetTab || null;
+      document.getElementById('login-error-msg').classList.add('hidden');
+      document.getElementById('first-pwd-error-msg').classList.add('hidden');
+      document.getElementById('login-form').reset();
+      document.getElementById('force-change-password-form').reset();
+      document.getElementById('login-form').classList.remove('hidden');
+      document.getElementById('force-change-password-form').classList.add('hidden');
+      document.getElementById('auth-modal-title').innerHTML = '<i class="fa-solid fa-lock text-amber-400"></i> Acesso do Organizador';
+      const modal = document.getElementById('auth-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      setTimeout(() => document.getElementById('login-username').focus(), 50);
+    }
+
+    function closeAuthModal() {
+      pendingAdminTargetTab = null;
+      const modal = document.getElementById('auth-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function submitLogin(e) {
+      e.preventDefault();
+      const user = document.getElementById('login-username').value.trim();
+      const pass = document.getElementById('login-password').value;
+      const errEl = document.getElementById('login-error-msg');
+
+      if (user !== creds.username || pass !== creds.password) {
+        errEl.textContent = 'Nome de usuário ou senha inválidos.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      if (creds.mustChangePassword) {
+        document.getElementById('login-form').classList.add('hidden');
+        document.getElementById('force-change-password-form').classList.remove('hidden');
+        document.getElementById('auth-modal-title').innerHTML = '<i class="fa-solid fa-key text-amber-400"></i> Alteração Obrigatória de Senha';
+        setTimeout(() => document.getElementById('first-new-password').focus(), 50);
+        return;
+      }
+
+      completeLogin(user);
+    }
+
+    function submitFirstAccessPasswordChange(e) {
+      e.preventDefault();
+      const p1 = document.getElementById('first-new-password').value;
+      const p2 = document.getElementById('first-confirm-password').value;
+      const errEl = document.getElementById('first-pwd-error-msg');
+
+      if (p1.length < 6) {
+        errEl.textContent = 'A nova senha deve ter pelo menos 6 caracteres.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      if (p1 !== p2) {
+        errEl.textContent = 'A confirmação da senha não confere.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      creds.password = p1;
+      creds.mustChangePassword = false;
+      localStorage.setItem(STORAGE_KEYS.CREDS, JSON.stringify(creds));
+      completeLogin(creds.username);
+    }
+
+    function completeLogin(username) {
+      session = { loggedIn: true, username };
+      localStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify(session));
+      const target = pendingAdminTargetTab || 'lancamento';
+      closeAuthModal();
+      updateAuthUI();
+      switchTab(target);
+    }
+
+    function updateAuthUI() {
+      const authed = isAuthenticated();
+      const badge = document.getElementById('admin-status-badge');
+      const userLabel = document.getElementById('admin-user-label');
+      const btn = document.getElementById('auth-action-btn');
+      const lock1 = document.getElementById('lock-lancamento');
+      const lock2 = document.getElementById('lock-cadastros');
+
+      if (authed) {
+        badge.classList.remove('hidden');
+        badge.classList.add('flex');
+        userLabel.textContent = session.username;
+        btn.innerHTML = '<i class="fa-solid fa-right-from-bracket"></i> Sair';
+        lock1.classList.add('hidden');
+        lock2.classList.add('hidden');
+      } else {
+        badge.classList.add('hidden');
+        badge.classList.remove('flex');
+        btn.innerHTML = '<i class="fa-solid fa-right-to-bracket"></i> Entrar';
+        lock1.classList.remove('hidden');
+        lock2.classList.remove('hidden');
+      }
+    }
+
+    // --- NAVEGAÇÃO ---
+    function getActiveTabName() {
+      const sections = ['rankings', 'provas', 'lancamento', 'cadastros'];
+      for (const s of sections) {
+        if (!document.getElementById(`tab-${s}`).classList.contains('hidden')) return s;
+      }
+      return 'rankings';
+    }
+
+    function switchTab(tabName) {
+      ['rankings', 'provas', 'lancamento', 'cadastros'].forEach(name => {
+        document.getElementById(`tab-${name}`).classList.toggle('hidden', name !== tabName);
+        const btn = document.getElementById(`nav-${name}`);
+        if (name === tabName) {
+          btn.classList.add('bg-amber-400', 'text-slate-950');
+          btn.classList.remove('text-slate-400', 'hover:text-white');
+        } else {
+          btn.classList.remove('bg-amber-400', 'text-slate-950');
+          btn.classList.add('text-slate-400', 'hover:text-white');
+        }
+      });
+    }
+
+    function requestAdminTab(tabName) {
+      if (!isAuthenticated()) {
+        openAuthModal(tabName);
+        return;
+      }
+      switchTab(tabName);
+    }
+
+    // --- IMPORT / EXPORT JSON ---
+    function showImportFeedback(msg, isError) {
+      const box = document.getElementById('import-feedback');
+      box.textContent = msg;
+      box.classList.remove('hidden', 'bg-emerald-950/50', 'text-emerald-300', 'border-emerald-700/60', 'bg-rose-950/50', 'text-rose-300', 'border-rose-700/60');
+      if (isError) {
+        box.classList.add('bg-rose-950/50', 'text-rose-300', 'border-rose-700/60');
+      } else {
+        box.classList.add('bg-emerald-950/50', 'text-emerald-300', 'border-emerald-700/60');
+      }
+    }
+
+    function importJsonFile(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        try {
+          let rawText = String(evt.target.result || '').replace(/^﻿/, '');
+          rawText = rawText.replace(/[“”]/g, '"').replace(/[‘’]/g, "'");
+          const parsed = JSON.parse(rawText);
+
+          if (!parsed || typeof parsed !== 'object') {
+            throw new Error('Estrutura raiz inválida.');
+          }
+
+          const categorias = Array.isArray(parsed.categorias) ? parsed.categorias : [];
+          const teams = Array.isArray(parsed.teams) ? parsed.teams : [];
+          const provas = Array.isArray(parsed.provas) ? parsed.provas : [];
+          const scores = parsed.scores && typeof parsed.scores === 'object' ? parsed.scores : {};
+
+          state = { categorias, teams, provas, scores };
+          persistState();
+          showImportFeedback(
+            `Dados gravados com sucesso: ${categorias.length} categorias, ${teams.length} equipes, ${provas.length} provas.`,
+            false
+          );
+        } catch (err) {
+          showImportFeedback(`Falha ao importar JSON: ${err.message || 'arquivo inválido ou corrompido.'}`, true);
+        } finally {
+          e.target.value = '';
+        }
+      };
+      reader.readAsText(file, 'UTF-8');
+    }
+
+    function exportJsonFile() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'cf_games_backup.json';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function loadSpreadsheetTeamsTemplate() {
+      state.categorias = JSON.parse(JSON.stringify(SPREADSHEET_SEED.categorias));
+      state.teams = JSON.parse(JSON.stringify(SPREADSHEET_SEED.teams));
+      persistState();
+      showImportFeedback(`Carregadas ${state.categorias.length} categorias e ${state.teams.length} duplas da planilha.`, false);
+    }
+
+    function clearAllData() {
+      if (!confirm('Deseja realmente apagar todas as categorias, equipes, provas e resultados?')) return;
+      state = { categorias: [], teams: [], provas: [], scores: {} };
+      persistState();
+      showImportFeedback('Base limpa com sucesso.', false);
+    }
+
+    // --- CATEGORIAS ---
+    function getAthleteCountByModality(modalidade) {
+      if (modalidade === 'Individual') return 1;
+      if (modalidade === 'Dupla') return 2;
+      if (modalidade === 'Trio') return 3;
+      if (modalidade === 'Quarteto') return 4;
+      return 2;
+    }
+
+    function createCategory(e) {
+      e.preventDefault();
+      const nome = document.getElementById('new-cat-name').value.trim();
+      const modalidade = document.getElementById('new-cat-modality').value;
+      if (!nome) return;
+
+      const id = 'cat_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+      state.categorias.push({ id, nome, modalidade });
+      document.getElementById('new-cat-name').value = '';
+      persistState();
+    }
+
+    function deleteCategory(catId) {
+      if (!confirm('Excluir categoria e seus vínculos de equipes e provas?')) return;
+      state.categorias = state.categorias.filter(c => c.id !== catId);
+      const removedTeamIds = new Set(state.teams.filter(t => t.categoriaId === catId).map(t => t.id));
+      const removedProvaIds = new Set(state.provas.filter(p => p.categoriaId === catId).map(p => p.id));
+      state.teams = state.teams.filter(t => t.categoriaId !== catId);
+      state.provas = state.provas.filter(p => p.categoriaId !== catId);
+      cleanupScores(removedTeamIds, removedProvaIds);
+      persistState();
+    }
+
+    // --- EQUIPES & ATLETAS ---
+    function renderCreateTeamAthleteInputs() {
+      const catId = document.getElementById('new-team-cat').value;
+      const cat = state.categorias.find(c => c.id === catId);
+      const count = getAthleteCountByModality(cat ? cat.modalidade : 'Dupla');
+      const container = document.getElementById('new-team-athletes-container');
+      let html = '';
+      for (let i = 0; i < count; i++) {
+        html += `
+          <div>
+            <label class="block text-[11px] text-slate-400 mb-1">Atleta ${i + 1}</label>
+            <input type="text" class="new-athlete-input w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs sm:text-sm text-white focus:border-amber-400 outline-none" placeholder="Nome do Atleta ${i + 1}">
+          </div>
+        `;
+      }
+      container.innerHTML = html;
+    }
+
+    function createTeam(e) {
+      e.preventDefault();
+      const categoriaId = document.getElementById('new-team-cat').value;
+      const nome = document.getElementById('new-team-name').value.trim();
+      if (!categoriaId || !nome) return;
+
+      const atletas = Array.from(document.querySelectorAll('.new-athlete-input'))
+        .map(inp => inp.value.trim())
+        .filter(Boolean);
+
+      const id = 'team_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+      state.teams.push({ id, categoriaId, nome, atletas });
+      document.getElementById('new-team-name').value = '';
+      renderCreateTeamAthleteInputs();
+      persistState();
+    }
+
+    function openEditTeamModal(teamId) {
+      const team = state.teams.find(t => t.id === teamId);
+      if (!team) return;
+
+      document.getElementById('edit-team-id').value = team.id;
+      document.getElementById('edit-team-name').value = team.nome;
+
+      const catSelect = document.getElementById('edit-team-cat');
+      catSelect.innerHTML = state.categorias.map(c => `<option value="${c.id}">${c.nome} (${c.modalidade})</option>`).join('');
+      catSelect.value = team.categoriaId;
+
+      renderEditTeamAthleteInputs(team.atletas || []);
+
+      const modal = document.getElementById('edit-team-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function renderEditTeamAthleteInputs(existingAthletes) {
+      const catId = document.getElementById('edit-team-cat').value;
+      const cat = state.categorias.find(c => c.id === catId);
+      const count = getAthleteCountByModality(cat ? cat.modalidade : 'Dupla');
+      const currentInputs = existingAthletes || Array.from(document.querySelectorAll('.edit-athlete-input')).map(i => i.value);
+      const container = document.getElementById('edit-team-athletes-container');
+
+      let html = '';
+      for (let i = 0; i < count; i++) {
+        const val = currentInputs[i] || '';
+        html += `
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Atleta ${i + 1}</label>
+            <input type="text" value="${escapeAttr(val)}" class="edit-athlete-input w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:border-amber-400 outline-none" placeholder="Nome completo do Atleta ${i + 1}">
+          </div>
+        `;
+      }
+      container.innerHTML = html;
+    }
+
+    function closeEditTeamModal() {
+      const modal = document.getElementById('edit-team-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function saveEditedTeam(e) {
+      e.preventDefault();
+      const teamId = document.getElementById('edit-team-id').value;
+      const team = state.teams.find(t => t.id === teamId);
+      if (!team) return;
+
+      team.categoriaId = document.getElementById('edit-team-cat').value;
+      team.nome = document.getElementById('edit-team-name').value.trim();
+      team.atletas = Array.from(document.querySelectorAll('.edit-athlete-input'))
+        .map(inp => inp.value.trim())
+        .filter(Boolean);
+
+      closeEditTeamModal();
+      persistState();
+    }
+
+    function deleteTeam(teamId) {
+      if (!confirm('Excluir esta equipe e seus resultados lançados?')) return;
+      state.teams = state.teams.filter(t => t.id !== teamId);
+      cleanupScores(new Set([teamId]), new Set());
+      persistState();
+    }
+
+    // --- PROVAS & JANELAS ---
+    function addWindowRow(containerId, winData) {
+      const container = document.getElementById(containerId);
+      const win = winData || {
+        id: 'win_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+        nome: '',
+        tipo: 'REPS',
+        ordem: 'MAIOR_MELHOR'
+      };
+
+      const row = document.createElement('div');
+      row.className = 'win-row grid grid-cols-1 sm:grid-cols-12 gap-2 bg-slate-900 border border-slate-800 p-2.5 rounded-xl items-center';
+      row.innerHTML = `
+        <input type="hidden" class="win-id" value="${escapeAttr(win.id)}">
+        <div class="sm:col-span-5">
+          <input type="text" required value="${escapeAttr(win.nome)}" placeholder="Nome da janela (ex: Janela 1 - Tempo Atleta A)" class="win-name w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs sm:text-sm text-white focus:border-amber-400 outline-none">
+        </div>
+        <div class="sm:col-span-4">
+          <select onchange="onWindowMetricChange(this)" class="win-type w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-2 text-xs sm:text-sm text-white focus:border-amber-400 outline-none">
+            <option value="TIME" ${win.tipo === 'TIME' ? 'selected' : ''}>Tempo (MM:SS)</option>
+            <option value="PESO" ${win.tipo === 'PESO' ? 'selected' : ''}>Peso (KG/LB)</option>
+            <option value="REPS" ${win.tipo === 'REPS' ? 'selected' : ''}>Repetições (REPS)</option>
+            <option value="METERS" ${win.tipo === 'METERS' ? 'selected' : ''}>Metros (METERS)</option>
+            <option value="CAL" ${win.tipo === 'CAL' ? 'selected' : ''}>Calorias (CAL)</option>
+          </select>
+        </div>
+        <div class="sm:col-span-2">
+          <select class="win-order w-full bg-slate-950 border border-slate-700 rounded-lg px-2 py-2 text-xs text-white focus:border-amber-400 outline-none">
+            <option value="MENOR_MELHOR" ${win.ordem === 'MENOR_MELHOR' ? 'selected' : ''}>Menor = 1º</option>
+            <option value="MAIOR_MELHOR" ${win.ordem === 'MAIOR_MELHOR' ? 'selected' : ''}>Maior = 1º</option>
+          </select>
+        </div>
+        <div class="sm:col-span-1 flex justify-end">
+          <button type="button" onclick="removeWindowRow(this)" class="text-rose-400 hover:text-rose-300 p-2 rounded-lg hover:bg-rose-950/40 transition" title="Remover janela">
+            <i class="fa-solid fa-trash"></i>
+          </button>
+        </div>
+      `;
+      container.appendChild(row);
+    }
+
+    function onWindowMetricChange(selectEl) {
+      const row = selectEl.closest('.win-row');
+      const orderSelect = row.querySelector('.win-order');
+      const cfg = METRICS_CONFIG[selectEl.value];
+      if (cfg) orderSelect.value = cfg.defaultOrder;
+    }
+
+    function removeWindowRow(btnEl) {
+      const list = btnEl.parentElement.parentElement.parentElement;
+      if (list.querySelectorAll('.win-row').length <= 1) {
+        alert('A prova precisa ter pelo menos 1 janela.');
+        return;
+      }
+      btnEl.closest('.win-row').remove();
+    }
+
+    function collectWindowsFromContainer(containerId) {
+      const rows = Array.from(document.querySelectorAll(`#${containerId} .win-row`));
+      return rows.map((r, idx) => ({
+        id: r.querySelector('.win-id').value || ('win_' + (idx + 1)),
+        nome: r.querySelector('.win-name').value.trim() || `Janela ${idx + 1}`,
+        tipo: r.querySelector('.win-type').value,
+        ordem: r.querySelector('.win-order').value
+      }));
+    }
+
+    function createProva(e) {
+      e.preventDefault();
+      const nome = document.getElementById('new-prova-name').value.trim();
+      const categoriaId = document.getElementById('new-prova-cat').value;
+      const maxPontos = parseInt(document.getElementById('new-prova-maxpts').value, 10) || 100;
+      const passoPontos = parseInt(document.getElementById('new-prova-step').value, 10) || 5;
+      const janelas = collectWindowsFromContainer('create-windows-list');
+
+      if (!nome || !categoriaId || janelas.length === 0) return;
+
+      const id = 'prova_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+      state.provas.push({ id, categoriaId, nome, maxPontos, passoPontos, janelas });
+      document.getElementById('new-prova-name').value = '';
+      resetCreateWindowsForm();
+      persistState();
+    }
+
+    function createAndReplicateProva() {
+      const nome = document.getElementById('new-prova-name').value.trim();
+      const maxPontos = parseInt(document.getElementById('new-prova-maxpts').value, 10) || 100;
+      const passoPontos = parseInt(document.getElementById('new-prova-step').value, 10) || 5;
+      const janelasBase = collectWindowsFromContainer('create-windows-list');
+
+      if (!nome) {
+        alert('Informe o nome da prova antes de replicar.');
+        return;
+      }
+      if (state.categorias.length === 0) {
+        alert('Cadastre ao menos uma categoria primeiro.');
+        return;
+      }
+
+      state.categorias.forEach((cat, idx) => {
+        const clonedWindows = janelasBase.map((w, wIdx) => ({
+          id: `win_${Date.now()}_${idx}_${wIdx}`,
+          nome: w.nome,
+          tipo: w.tipo,
+          ordem: w.ordem
+        }));
+        state.provas.push({
+          id: `prova_${Date.now()}_${idx}_${Math.random().toString(36).slice(2, 5)}`,
+          categoriaId: cat.id,
+          nome,
+          maxPontos,
+          passoPontos,
+          janelas: clonedWindows
+        });
+      });
+
+      document.getElementById('new-prova-name').value = '';
+      resetCreateWindowsForm();
+      persistState();
+      alert(`Prova "${nome}" replicada para ${state.categorias.length} categorias.`);
+    }
+
+    function resetCreateWindowsForm() {
+      const container = document.getElementById('create-windows-list');
+      container.innerHTML = '';
+      addWindowRow('create-windows-list', { id: 'win_1', nome: 'Janela 1', tipo: 'REPS', ordem: 'MAIOR_MELHOR' });
+    }
+
+    function openEditProvaModal(provaId) {
+      const prova = state.provas.find(p => p.id === provaId);
+      if (!prova) return;
+
+      document.getElementById('edit-prova-id').value = prova.id;
+      document.getElementById('edit-prova-name').value = prova.nome;
+      document.getElementById('edit-prova-maxpts').value = prova.maxPontos || 100;
+      document.getElementById('edit-prova-step').value = prova.passoPontos || 5;
+
+      const winList = document.getElementById('edit-windows-list');
+      winList.innerHTML = '';
+      (prova.janelas || []).forEach(w => addWindowRow('edit-windows-list', w));
+
+      const modal = document.getElementById('edit-prova-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeEditProvaModal() {
+      const modal = document.getElementById('edit-prova-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function saveEditedProva(e) {
+      e.preventDefault();
+      const provaId = document.getElementById('edit-prova-id').value;
+      const prova = state.provas.find(p => p.id === provaId);
+      if (!prova) return;
+
+      prova.nome = document.getElementById('edit-prova-name').value.trim();
+      prova.maxPontos = parseInt(document.getElementById('edit-prova-maxpts').value, 10) || 100;
+      prova.passoPontos = parseInt(document.getElementById('edit-prova-step').value, 10) || 5;
+      prova.janelas = collectWindowsFromContainer('edit-windows-list');
+
+      closeEditProvaModal();
+      persistState();
+    }
+
+    function deleteProva(provaId) {
+      if (!confirm('Excluir esta prova e seus resultados?')) return;
+      state.provas = state.provas.filter(p => p.id !== provaId);
+      cleanupScores(new Set(), new Set([provaId]));
+      persistState();
+    }
+
+    function cleanupScores(removedTeamIds, removedProvaIds) {
+      if (!state.scores) return;
+      Object.keys(state.scores).forEach(key => {
+        const parts = key.split('::');
+        const pId = parts[0];
+        const tId = parts[2];
+        if (removedProvaIds.has(pId) || removedTeamIds.has(tId)) {
+          delete state.scores[key];
+        }
+      });
+    }
+
+    // --- CÁLCULO DE PONTUAÇÃO POR JANELA E PROVA ---
+    function parseMetricValue(rawVal, tipo) {
+      if (rawVal === undefined || rawVal === null) return null;
+      const str = String(rawVal).trim();
+      if (!str) return null;
+
+      if (tipo === 'TIME') {
+        const parts = str.split(':').map(Number);
+        if (parts.some(n => Number.isNaN(n))) return null;
+        if (parts.length === 2) return parts[0] * 60 + parts[1];
+        if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2];
+        const num = Number(str.replace(',', '.'));
+        return Number.isNaN(num) ? null : num;
+      }
+
+      const normalized = str.replace(/[^0-9.,-]/g, '').replace(',', '.');
+      const num = Number(normalized);
+      return Number.isNaN(num) ? null : num;
+    }
+
+    function getScoreEntry(provaId, winId, teamId) {
+      const key = `${provaId}::${winId}::${teamId}`;
+      const entry = state.scores[key];
+      if (!entry) return { mark: '', manualPts: '' };
+      if (typeof entry === 'object') {
+        return {
+          mark: entry.mark !== undefined ? String(entry.mark) : '',
+          manualPts: entry.manualPts !== undefined && entry.manualPts !== null ? String(entry.manualPts) : ''
+        };
+      }
+      return { mark: String(entry), manualPts: '' };
+    }
+
+    function computeWindowCalculations(prova, win, catTeams) {
+      const maxPts = prova.maxPontos || 100;
+      const step = prova.passoPontos || 5;
+
+      const entries = catTeams.map(t => {
+        const e = getScoreEntry(prova.id, win.id, t.id);
+        const numericVal = parseMetricValue(e.mark, win.tipo);
+        const hasManual = e.manualPts !== '' && !Number.isNaN(Number(e.manualPts));
+        return {
+          teamId: t.id,
+          mark: e.mark,
+          numericVal,
+          hasManual,
+          manualPts: hasManual ? Number(e.manualPts) : null
+        };
+      });
+
+      const valid = entries.filter(item => item.numericVal !== null);
+      valid.sort((a, b) => {
+        return win.ordem === 'MENOR_MELHOR'
+          ? a.numericVal - b.numericVal
+          : b.numericVal - a.numericVal;
+      });
+
+      const rankMap = {};
+      let currentRank = 0;
+      valid.forEach((item, idx) => {
+        if (idx === 0 || item.numericVal !== valid[idx - 1].numericVal) {
+          currentRank = idx + 1;
+        }
+        rankMap[item.teamId] = currentRank;
+      });
+
+      const resultByTeam = {};
+      entries.forEach(item => {
+        const pos = rankMap[item.teamId] || null;
+        const autoPts = pos ? Math.max(0, maxPts - (pos - 1) * step) : 0;
+        const finalPts = item.hasManual ? item.manualPts : autoPts;
+        resultByTeam[item.teamId] = {
+          mark: item.mark,
+          pos,
+          autoPts,
+          manualPts: item.hasManual ? item.manualPts : '',
+          finalPts
+        };
+      });
+
+      return resultByTeam;
+    }
+
+    function computeTeamProvaTotal(prova, catTeams, teamId) {
+      let total = 0;
+      const windowBreakdown = [];
+      (prova.janelas || []).forEach(win => {
+        const calcMap = computeWindowCalculations(prova, win, catTeams);
+        const res = calcMap[teamId] || { mark: '', pos: null, finalPts: 0 };
+        total += res.finalPts;
+        windowBreakdown.push({ win, ...res });
+      });
+      return { total, windowBreakdown };
+    }
+
+    // --- LANÇAMENTO EM TABELA HORIZONTAL ---
+    function onScoreCategoryChange() {
+      const catId = document.getElementById('score-cat-select').value;
+      const provaSelect = document.getElementById('score-prova-select');
+      const catProvas = state.provas.filter(p => p.categoriaId === catId);
+      provaSelect.innerHTML = catProvas.map(p => `<option value="${p.id}">${escapeHtml(p.nome)}</option>`).join('');
+      renderScoreMatrix();
+    }
+
+    function renderScoreMatrix() {
+      const catId = document.getElementById('score-cat-select').value;
+      const provaId = document.getElementById('score-prova-select').value;
+      const thead = document.getElementById('scores-matrix-head');
+      const tbody = document.getElementById('scores-matrix-body');
+
+      const prova = state.provas.find(p => p.id === provaId);
+      const catTeams = state.teams.filter(t => t.categoriaId === catId);
+
+      if (!prova || catTeams.length === 0) {
+        thead.innerHTML = '';
+        tbody.innerHTML = '<tr><td class="p-6 text-center text-slate-400">Cadastre equipes e provas nesta categoria para lançar resultados.</td></tr>';
+        return;
+      }
+
+      const windows = prova.janelas || [];
+      let headHtml = `
+        <tr>
+          <th class="p-3 sticky left-0 bg-slate-950 z-10 min-w-[210px]">Equipe</th>
+      `;
+      windows.forEach((w, idx) => {
+        const metricInfo = METRICS_CONFIG[w.tipo] || { label: w.tipo };
+        headHtml += `
+          <th class="p-3 text-center border-l border-slate-800 min-w-[190px]">
+            <div class="text-amber-300">J${idx + 1}: ${escapeHtml(w.nome)}</div>
+            <div class="text-[10px] text-slate-400 font-normal">${metricInfo.label} • ${w.ordem === 'MENOR_MELHOR' ? 'Menor = 1º' : 'Maior = 1º'}</div>
+          </th>
+        `;
+      });
+      headHtml += `<th class="p-3 text-right border-l border-slate-800 min-w-[110px]">Total Prova</th></tr>`;
+      thead.innerHTML = headHtml;
+
+      const winCalcs = windows.map(w => computeWindowCalculations(prova, w, catTeams));
+
+      let bodyHtml = '';
+      catTeams.forEach(team => {
+        let provaTotal = 0;
+        bodyHtml += `<tr class="hover:bg-slate-800/30 transition">`;
+        bodyHtml += `
+          <td class="p-3 sticky left-0 bg-slate-900 z-10 border-r border-slate-800/70">
+            <div class="font-bold text-white">${escapeHtml(team.nome)}</div>
+            ${(team.atletas && team.atletas.length) ? `<div class="text-[11px] text-slate-400 truncate max-w-[200px]">${escapeHtml(team.atletas.join(' • '))}</div>` : ''}
+          </td>
+        `;
+
+        windows.forEach((w, wIdx) => {
+          const calc = winCalcs[wIdx][team.id] || { mark: '', pos: null, finalPts: 0, manualPts: '' };
+          provaTotal += calc.finalPts;
+          const cfg = METRICS_CONFIG[w.tipo] || { placeholder: 'Valor' };
+          const keyPrefix = `${prova.id}::${w.id}::${team.id}`;
+
+          bodyHtml += `
+            <td class="p-2.5 border-l border-slate-800/70 text-center">
+              <div class="flex items-center justify-center gap-1.5">
+                <input
+                  type="text"
+                  data-key="${escapeAttr(keyPrefix)}"
+                  data-field="mark"
+                  value="${escapeAttr(calc.mark)}"
+                  placeholder="${escapeAttr(cfg.placeholder)}"
+                  class="score-input w-24 bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-center text-xs sm:text-sm font-semibold text-white focus:border-amber-400 outline-none"
+                >
+                <input
+                  type="number"
+                  data-key="${escapeAttr(keyPrefix)}"
+                  data-field="manualPts"
+                  value="${escapeAttr(String(calc.manualPts))}"
+                  placeholder="Pts"
+                  title="Ajuste manual de pontos (opcional)"
+                  class="score-input w-16 bg-slate-950/70 border border-slate-800 rounded-lg px-1.5 py-1.5 text-center text-xs text-amber-300 focus:border-amber-400 outline-none"
+                >
+              </div>
+              <div class="mt-1 text-[11px] text-slate-400">
+                ${calc.pos ? `<span>${calc.pos}º</span> • ` : ''}<strong class="text-amber-400">${calc.finalPts} pts</strong>
+              </div>
+            </td>
+          `;
+        });
+
+        bodyHtml += `
+          <td class="p-3 text-right border-l border-slate-800/70 font-teko text-2xl font-bold text-amber-400">
+            ${provaTotal} pts
+          </td>
+        </tr>`;
+      });
+
+      tbody.innerHTML = bodyHtml;
+    }
+
+    function saveScoresMatrix(e) {
+      e.preventDefault();
+      const grouped = {};
+      document.querySelectorAll('.score-input').forEach(inp => {
+        const key = inp.getAttribute('data-key');
+        const field = inp.getAttribute('data-field');
+        if (!grouped[key]) grouped[key] = { mark: '', manualPts: '' };
+        grouped[key][field] = inp.value.trim();
+      });
+
+      Object.entries(grouped).forEach(([key, obj]) => {
+        if (obj.mark === '' && obj.manualPts === '') {
+          delete state.scores[key];
+        } else {
+          state.scores[key] = {
+            mark: obj.mark,
+            manualPts: obj.manualPts === '' ? null : Number(obj.manualPts)
+          };
+        }
+      });
+
+      persistState();
+      alert('Resultados salvos com sucesso.');
+    }
+
+    // --- RANKINGS ---
+    function onRankingCategoryChange() {
+      const catId = document.getElementById('ranking-cat-select').value;
+      const provaSelect = document.getElementById('ranking-prova-select');
+      const catProvas = state.provas.filter(p => p.categoriaId === catId);
+
+      let options = `<option value="GERAL">Ranking Geral (Soma das Provas)</option>`;
+      catProvas.forEach(p => {
+        options += `<option value="${escapeAttr(p.id)}">Prova: ${escapeHtml(p.nome)}</option>`;
+      });
+      provaSelect.innerHTML = options;
+      renderRankings();
+    }
+
+    function renderRankings() {
+      const catId = document.getElementById('ranking-cat-select').value;
+      const modeOrProvaId = document.getElementById('ranking-prova-select').value || 'GERAL';
+      const tbody = document.getElementById('ranking-table-body');
+      const podium = document.getElementById('podium-grid');
+
+      const cat = state.categorias.find(c => c.id === catId);
+      const catTeams = state.teams.filter(t => t.categoriaId === catId);
+      const catProvas = state.provas.filter(p => p.categoriaId === catId);
+
+      if (!cat || catTeams.length === 0) {
+        podium.innerHTML = '';
+        tbody.innerHTML = `<tr><td colspan="5" class="p-8 text-center text-slate-400">Nenhuma equipe encontrada para a categoria selecionada.</td></tr>`;
+        return;
+      }
+
+      const targetProvas = modeOrProvaId === 'GERAL'
+        ? catProvas
+        : catProvas.filter(p => p.id === modeOrProvaId);
+
+      const rows = catTeams.map(team => {
+        let pontos = 0;
+        let provasPontuadas = 0;
+        const detalhesProvas = [];
+
+        targetProvas.forEach(prova => {
+          const calc = computeTeamProvaTotal(prova, catTeams, team.id);
+          const hasAnyData = calc.windowBreakdown.some(wb => wb.mark !== '' || wb.manualPts !== '');
+          if (hasAnyData) provasPontuadas++;
+          pontos += calc.total;
+          detalhesProvas.push({ prova, ...calc });
+        });
+
+        return { team, pontos, provasPontuadas, detalhesProvas };
+      });
+
+      rows.sort((a, b) => b.pontos - a.pontos || a.team.nome.localeCompare(b.team.nome));
+
+      // Pódio Top 3
+      const medals = [
+        { pos: '1º', icon: 'fa-crown', ring: 'border-amber-400/50', text: 'text-amber-400' },
+        { pos: '2º', icon: 'fa-award', ring: 'border-slate-400/40', text: 'text-slate-300' },
+        { pos: '3º', icon: 'fa-medal', ring: 'border-amber-700/50', text: 'text-amber-600' }
+      ];
+
+      podium.innerHTML = rows.slice(0, 3).map((r, idx) => {
+        const m = medals[idx];
+        return `
+          <div class="bg-slate-900/90 border ${m.ring} rounded-2xl p-4 flex items-center justify-between gap-3">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider ${m.text} flex items-center gap-1.5">
+                <i class="fa-solid ${m.icon}"></i> ${m.pos} Lugar
+              </span>
+              <div class="font-bold text-white text-base mt-1">${escapeHtml(r.team.nome)}</div>
+              <div class="text-xs text-slate-400 truncate max-w-[210px]">${escapeHtml((r.team.atletas || []).join(' & '))}</div>
+            </div>
+            <div class="text-right">
+              <div class="font-teko text-3xl font-bold ${m.text} leading-none">${r.pontos}</div>
+              <div class="text-[11px] text-slate-400 uppercase">pontos</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Tabela completa com linha expansível de detalhes
+      let html = '';
+      rows.forEach((r, idx) => {
+        const detailId = `detail-row-${r.team.id}`;
+        html += `
+          <tr onclick="toggleDetailRow('${detailId}')" class="hover:bg-slate-800/40 transition cursor-pointer">
+            <td class="p-4 text-center font-bold text-slate-200">${idx + 1}º</td>
+            <td class="p-4">
+              <div class="font-bold text-white">${escapeHtml(r.team.nome)}</div>
+              ${(r.team.atletas && r.team.atletas.length) ? `<div class="text-xs text-slate-400">${escapeHtml(r.team.atletas.join(' • '))}</div>` : ''}
+            </td>
+            <td class="p-4 text-center">
+              <span class="text-xs bg-slate-950 border border-slate-800 text-slate-300 px-2.5 py-1 rounded-lg">${escapeHtml(cat.modalidade)}</span>
+            </td>
+            <td class="p-4 text-center text-slate-300">${r.provasPontuadas} / ${targetProvas.length}</td>
+            <td class="p-4 text-right font-teko text-2xl font-bold text-amber-400">${r.pontos} pts</td>
+          </tr>
+          <tr id="${detailId}" class="hidden bg-slate-950/70">
+            <td colspan="5" class="p-4">
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+                ${r.detalhesProvas.map(dp => `
+                  <div class="bg-slate-900 border border-slate-800 rounded-xl p-3 space-y-1.5">
+                    <div class="flex items-center justify-between">
+                      <span class="text-xs font-bold text-white">${escapeHtml(dp.prova.nome)}</span>
+                      <span class="text-xs font-bold text-amber-400">${dp.total} pts</span>
+                    </div>
+                    <div class="space-y-1 text-[11px] text-slate-400">
+                      ${dp.windowBreakdown.map((wb, wIdx) => `
+                        <div class="flex justify-between">
+                          <span>J${wIdx + 1} (${escapeHtml(wb.win.nome)}): <strong>${escapeHtml(wb.mark || '-')}</strong></span>
+                          <span class="text-slate-200">${wb.finalPts} pts</span>
+                        </div>
+                      `).join('')}
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </td>
+          </tr>
+        `;
+      });
+
+      tbody.innerHTML = html;
+    }
+
+    function toggleDetailRow(rowId) {
+      const el = document.getElementById(rowId);
+      if (el) el.classList.toggle('hidden');
+    }
+
+    // --- INFORMAÇÕES DE PROVAS (PÚBLICO) ---
+    function renderProvasInfo() {
+      const catId = document.getElementById('info-cat-select').value;
+      const container = document.getElementById('provas-info-cards');
+      const provas = state.provas.filter(p => !catId || p.categoriaId === catId);
+
+      if (provas.length === 0) {
+        container.innerHTML = `<div class="col-span-full bg-slate-900 border border-slate-800 rounded-2xl p-6 text-center text-slate-400 text-sm">Nenhuma prova cadastrada para esta categoria.</div>`;
+        return;
+      }
+
+      container.innerHTML = provas.map(p => {
+        const cat = state.categorias.find(c => c.id === p.categoriaId);
+        return `
+          <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span class="text-[11px] uppercase tracking-wider text-amber-400 font-bold">${escapeHtml(cat ? cat.nome : 'Categoria')}</span>
+                <h3 class="text-lg font-bold text-white">${escapeHtml(p.nome)}</h3>
+              </div>
+              <span class="text-xs bg-slate-950 border border-slate-800 text-slate-300 px-2.5 py-1 rounded-lg">
+                1º: ${p.maxPontos || 100} pts (-${p.passoPontos || 5})
+              </span>
+            </div>
+
+            <div class="space-y-1.5 pt-1">
+              ${(p.janelas || []).map((w, idx) => {
+                const m = METRICS_CONFIG[w.tipo] || { label: w.tipo };
+                return `
+                  <div class="flex items-center justify-between bg-slate-950/80 border border-slate-800/80 rounded-xl px-3 py-2 text-xs">
+                    <span class="text-slate-200 font-medium">Janela ${idx + 1}: ${escapeHtml(w.nome)}</span>
+                    <span class="text-amber-300 font-semibold">${m.label} • ${w.ordem === 'MENOR_MELHOR' ? 'Menor tempo vence' : 'Maior marca vence'}</span>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // --- LISTAS EM CADASTROS ---
+    function renderCategoriesList() {
+      const box = document.getElementById('categories-list');
+      if (state.categorias.length === 0) {
+        box.innerHTML = `<p class="text-xs text-slate-400">Nenhuma categoria cadastrada.</p>`;
+        return;
+      }
+      box.innerHTML = state.categorias.map(c => `
+        <div class="bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 flex items-center gap-2.5 text-xs">
+          <span class="font-bold text-white">${escapeHtml(c.nome)}</span>
+          <span class="text-amber-300 bg-amber-400/10 px-2 py-0.5 rounded">${escapeHtml(c.modalidade)}</span>
+          <button type="button" onclick="deleteCategory('${escapeAttr(c.id)}')" class="text-rose-400 hover:text-rose-300 ml-1" title="Excluir categoria">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function renderTeamsManagementList() {
+      const filterCat = document.getElementById('filter-teams-cat').value;
+      const box = document.getElementById('teams-management-list');
+      const teams = state.teams.filter(t => !filterCat || filterCat === 'ALL' || t.categoriaId === filterCat);
+
+      if (teams.length === 0) {
+        box.innerHTML = `<p class="col-span-full text-xs text-slate-400">Nenhuma equipe cadastrada neste filtro.</p>`;
+        return;
+      }
+
+      box.innerHTML = teams.map(t => {
+        const cat = state.categorias.find(c => c.id === t.categoriaId);
+        return `
+          <div class="bg-slate-950 border border-slate-800 rounded-xl p-3.5 flex items-start justify-between gap-3">
+            <div>
+              <div class="font-bold text-white text-sm">${escapeHtml(t.nome)}</div>
+              <div class="text-xs text-amber-300/90">${escapeHtml(cat ? cat.nome : 'Sem categoria')}</div>
+              <div class="text-xs text-slate-400 mt-1">${escapeHtml((t.atletas || []).join(' • ') || 'Atletas não informados')}</div>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="openEditTeamModal('${escapeAttr(t.id)}')" class="bg-slate-900 hover:bg-slate-800 text-amber-300 border border-slate-700 p-2 rounded-lg text-xs transition" title="Editar equipe e atletas">
+                <i class="fa-solid fa-pen-to-square"></i>
+              </button>
+              <button type="button" onclick="deleteTeam('${escapeAttr(t.id)}')" class="bg-slate-900 hover:bg-rose-950/60 text-rose-400 border border-slate-800 p-2 rounded-lg text-xs transition" title="Excluir equipe">
+                <i class="fa-solid fa-trash"></i>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderProvasManagementList() {
+      const filterCat = document.getElementById('filter-provas-cat').value;
+      const box = document.getElementById('provas-management-list');
+      const provas = state.provas.filter(p => !filterCat || filterCat === 'ALL' || p.categoriaId === filterCat);
+
+      if (provas.length === 0) {
+        box.innerHTML = `<p class="col-span-full text-xs text-slate-400">Nenhuma prova cadastrada neste filtro.</p>`;
+        return;
+      }
+
+      box.innerHTML = provas.map(p => {
+        const cat = state.categorias.find(c => c.id === p.categoriaId);
+        return `
+          <div class="bg-slate-950 border border-slate-800 rounded-xl p-3.5 flex items-start justify-between gap-3">
+            <div>
+              <div class="font-bold text-white text-sm">${escapeHtml(p.nome)}</div>
+              <div class="text-xs text-amber-300/90">${escapeHtml(cat ? cat.nome : 'Sem categoria')} • ${(p.janelas || []).length} janela(s)</div>
+              <div class="text-[11px] text-slate-400 mt-1">
+                ${(p.janelas || []).map(w => `${w.nome} [${w.tipo}]`).join(' | ')}
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="openEditProvaModal('${escapeAttr(p.id)}')" class="bg-slate-900 hover:bg-slate-800 text-amber-300 border border-slate-700 p-2 rounded-lg text-xs transition" title="Editar prova e janelas">
+                <i class="fa-solid fa-pen-to-square"></i>
+              </button>
+              <button type="button" onclick="deleteProva('${escapeAttr(p.id)}')" class="bg-slate-900 hover:bg-rose-950/60 text-rose-400 border border-slate-800 p-2 rounded-lg text-xs transition" title="Excluir prova">
+                <i class="fa-solid fa-trash"></i>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // --- SINCRONIZAÇÃO GERAL ---
+    function syncCategorySelects() {
+      const singleSelectIds = ['ranking-cat-select', 'info-cat-select', 'score-cat-select', 'new-team-cat', 'new-prova-cat'];
+      singleSelectIds.forEach(id => {
+        const sel = document.getElementById(id);
+        if (!sel) return;
+        const prev = sel.value;
+        sel.innerHTML = state.categorias.map(c => `<option value="${escapeAttr(c.id)}">${escapeHtml(c.nome)}</option>`).join('');
+        if (prev && state.categorias.some(c => c.id === prev)) {
+          sel.value = prev;
+        }
+      });
+
+      const filterSelectIds = ['filter-teams-cat', 'filter-provas-cat'];
+      filterSelectIds.forEach(id => {
+        const sel = document.getElementById(id);
+        if (!sel) return;
+        const prev = sel.value || 'ALL';
+        sel.innerHTML = `<option value="ALL">Todas as Categorias</option>` +
+          state.categorias.map(c => `<option value="${escapeAttr(c.id)}">${escapeHtml(c.nome)}</option>`).join('');
+        sel.value = prev;
+      });
+    }
+
+    function renderAll() {
+      updateAuthUI();
+      syncCategorySelects();
+      renderCreateTeamAthleteInputs();
+      renderCategoriesList();
+      renderTeamsManagementList();
+      renderProvasManagementList();
+      renderProvasInfo();
+      onRankingCategoryChange();
+      onScoreCategoryChange();
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function escapeAttr(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      resetCreateWindowsForm();
+      renderAll();
+    });
+  </script>
+</body>
 </html>
